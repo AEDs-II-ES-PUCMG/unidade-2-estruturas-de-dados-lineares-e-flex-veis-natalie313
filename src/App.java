@@ -21,6 +21,9 @@ public class App {
 
     /** Pilha de pedidos */
     static Pilha<Pedido> pilhaPedidos = new Pilha<>();
+
+    /**Pilha produtos recentes */
+    static Pilha<Produto> pilhaProdutosRecentes = new Pilha<>();
         
     static void limparTela() {
         System.out.print("\033[H\033[2J");
@@ -38,7 +41,7 @@ public class App {
         System.out.println("AEDs II COMÉRCIO DE COISINHAS");
         System.out.println("=============================");
     }
-   
+
     static <T extends Number> T lerOpcao(String mensagem, Class<T> classe) {
         
     	T valor;
@@ -209,13 +212,45 @@ public class App {
      * @param pedido O pedido que deve ser finalizado.
      */
     public static void finalizarPedido(Pedido pedido) {
-    	
-    	// TODO
+        if (pedido == null) {
+            System.out.println("Nenhum pedido iniciado!");
+            return;
+        }
+        
+        pilhaPedidos.empilhar(pedido); //COMEÇA A EMPILHAR
+
+        ItemDePedido[] itens = pedido.getItensDoPedido();  //PEGA OS ITENS DE PEDIDO
+
+        for (int i = 0; i < itens.length; i++) {
+            if (itens[i] != null) {
+                Produto produto = itens[i].getProduto();
+                int quantidade = itens[i].getQuantidade();
+
+                for (int j = 0; j < quantidade; j++) { // EMPILHA O PRODUTO PELA QUANTIDADE
+                    pilhaProdutosRecentes.empilhar(produto);
+                }
+            }
+        }
+        System.out.println("Pedido finalizado com sucesso!");
     }
     
+    /**
+     * Lista produtos de pedidos recentes
+     */
     public static void listarProdutosPedidosRecentes() {
-    	
-    	// TODO
+        if (pilhaProdutosRecentes.vazia()) {
+            System.out.println("PILHA VAZIA");
+            return;
+        }
+
+        int opcao = lerOpcao("Quantos produtos recentes deseja visualizar?", Integer.class);
+        Pilha<Produto> produto = pilhaProdutosRecentes.subPilha(opcao);
+
+        System.out.println("Produtos mais recentes:");
+
+        while (!produto.vazia()) {
+            System.out.println(produto.desempilhar());
+        }
     }
     
 	public static void main(String[] args) {

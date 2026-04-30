@@ -37,7 +37,6 @@ public class Pilha<E> {
 		}
 
 		return topo.getItem();
-
 	}
 
 	/**
@@ -49,12 +48,65 @@ public class Pilha<E> {
 	 * uma exceção será lançada.
 	 *
 	 * @param numItens o número de itens a serem copiados da pilha original.
-	 * @return uma nova instância de Pilha<E> contendo os numItens primeiros elementos.
+	 * @return uma nova instância de Pilha<E> contendo os numItens primeiros
+	 *         elementos.
 	 * @throws IllegalArgumentException se a pilha não contém numItens elementos.
 	 */
 	public Pilha<E> subPilha(int numItens) {
-		
-		// TODO
-		return null;
+		if (vazia()) {
+			throw new NoSuchElementException("A pilha está vazia");
+		}
+
+		Pilha<E> aux = new Pilha<>();
+		Pilha<E> resultado = new Pilha<>();
+
+		for (int i = 0; i < numItens; i++) { //retira a pilha original
+			aux.empilhar(this.desempilhar());
+		}
+
+		while (!aux.vazia()) { //devolve montando a nova
+			E elemento = aux.desempilhar();
+			this.empilhar(elemento); // volta a original
+			resultado.empilhar(elemento); // resultado
+		}
+		return resultado;
 	}
+
+	/*
+	 * MÉTODO DE IMPRIMIR A PILHA
+	 * ESSE MÉTODO RETORNA AO CONTRARIO, OU SEJA, O PRIMEIRO ELEMENTO QUE EU INSERI
+	 * VIRA O ÚLTIMO.
+	 */
+	void imprimir() {
+		if (vazia()) {
+			throw new NoSuchElementException("A pilha está vazia");
+		}
+
+		Celula<E> aux = topo; // variavel auxiliar.
+		while (aux != fundo) {
+			System.out.println(aux.getItem());
+			aux = aux.getProximo(); // pula pro próximo elemento.
+		}
+	}
+
+	/*
+	 * IMPRIMIR NO FORMATO CERTO.
+	 * MÉTODO CERTO: AUXILIA NA CONSTRUÇÃO DE IMPRIMIR DE FORMA CERTA.
+	 * MÉTODO imprimi_certo: IMPRIMIR
+	 */
+	void certo(Celula<E> atual) {
+		if (atual != fundo) {
+			certo(atual.getProximo());
+			System.out.println(atual.getItem());
+		}
+	}
+
+	void imprimi_certo() {
+		if (vazia()) {
+			throw new NoSuchElementException("A pilha está vazia");
+		}
+		Celula<E> atual = topo;
+		certo(atual);
+	}
+
 }
