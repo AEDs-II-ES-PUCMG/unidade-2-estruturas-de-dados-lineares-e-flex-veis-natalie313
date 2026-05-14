@@ -53,23 +53,28 @@ public class Pilha<E> {
 	 * @throws IllegalArgumentException se a pilha não contém numItens elementos.
 	 */
 	public Pilha<E> subPilha(int numItens) {
-		if (vazia()) {
-			throw new NoSuchElementException("A pilha está vazia");
+
+		Pilha<E> pilhaAux = new Pilha<>();
+		Pilha<E> subPilha = new Pilha<>();
+
+		Celula<E> aux = topo;
+
+		int contador = 0;
+
+		while (aux != null && contador < numItens) {
+
+			pilhaAux.empilhar(aux.getItem());
+
+			aux = aux.getProximo();
+
+			contador++;
 		}
 
-		Pilha<E> aux = new Pilha<>();
-		Pilha<E> resultado = new Pilha<>();
-
-		for (int i = 0; i < numItens; i++) { //retira a pilha original
-			aux.empilhar(this.desempilhar());
+		while (!pilhaAux.vazia()) {
+			subPilha.empilhar(pilhaAux.desempilhar());
 		}
 
-		while (!aux.vazia()) { //devolve montando a nova
-			E elemento = aux.desempilhar();
-			this.empilhar(elemento); // volta a original
-			resultado.empilhar(elemento); // resultado
-		}
-		return resultado;
+		return subPilha;
 	}
 
 	/*
